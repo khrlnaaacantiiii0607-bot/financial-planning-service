@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf4ff">
+  <title>FPS — Financial Planning Service</title>
+  <meta name="description" content="Jasa penyusunan proyeksi keuangan yang membantu bisnis merencanakan masa depan dengan lebih terarah.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--blue:#6f9fce;--deep:#294e73;--ink:#24384d;--muted:#6d8195;--pale:#eaf4ff;--paler:#f5f9ff;--white:#fff;--line:#dce9f6;--green:#3f8b6d;--red:#c05656;--shadow:0 18px 55px rgba(67,112,153,.13)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:#fbfdff;line-height:1.65;overflow-x:hidden}
+    h1,h2,h3,.brand{font-family:Manrope,sans-serif;line-height:1.18} a{color:inherit;text-decoration:none} button,input,textarea,select{font:inherit}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .nav-wrap{position:sticky;top:0;z-index:20;background:rgba(250,253,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,233,246,.8)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:1.35rem;font-weight:800;color:var(--deep);letter-spacing:-.7px}.brand span{color:var(--blue)}
+    .nav-links{display:flex;align-items:center;gap:28px;color:#526b82;font-size:.94rem}.nav-links a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 21px;background:var(--blue);color:white;font-weight:700;box-shadow:0 8px 20px rgba(111,159,206,.25);transition:.25s;cursor:pointer}
+    .btn:hover{transform:translateY(-2px);background:#5e8fbe;box-shadow:0 12px 24px rgba(111,159,206,.32)}.btn.secondary{background:white;color:var(--deep);border:1px solid var(--line);box-shadow:none}.btn.sm{padding:9px 16px;font-size:.86rem}.menu-btn{display:none;background:none;border:0;color:var(--deep);font-size:1.5rem}
+    .hero{position:relative;padding:92px 0 86px;background:linear-gradient(130deg,#eff7ff 0%,#e7f2ff 52%,#f6faff 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;background:#fff;color:#5d83a8;font-size:.82rem;font-weight:700;border:1px solid #dceafa}
+    .dot{width:8px;height:8px;border-radius:50%;background:#80b5df;box-shadow:0 0 0 5px #dceeff}
+    h1{font-size:clamp(2.5rem,5vw,4.45rem);letter-spacing:-2.5px;color:#254563;margin:22px 0 18px}h1 em{font-style:normal;color:#79a8d2}
+    .hero-copy{font-size:1.08rem;color:#637c93;max-width:530px;margin-bottom:28px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.trust{display:flex;gap:22px;margin-top:34px;color:#71879b;font-size:.85rem;flex-wrap:wrap}.trust span{display:flex;align-items:center;gap:7px}
+    .visual{min-height:390px;position:relative;display:grid;place-items:center}.orb{position:absolute;width:330px;height:330px;border-radius:50%;background:linear-gradient(145deg,#d5eaff,#f8fbff);filter:blur(1px);animation:float 7s ease-in-out infinite}
+    .dashboard{position:relative;width:min(100%,410px);padding:25px;border-radius:25px;background:rgba(255,255,255,.91);border:1px solid white;box-shadow:0 25px 65px rgba(68,112,151,.18);transform:rotate(-2deg);animation:float 6s ease-in-out infinite}
+    .dash-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#496b8b}.pill{font-size:.72rem;padding:5px 10px;border-radius:99px;background:#e8f5ee;color:#579174}
+    .metric{margin:24px 0 18px}.metric small{color:#8295a7}.metric strong{display:block;font:800 2.15rem Manrope;color:#2d5275;margin-top:4px}
+    .chart{height:120px;display:flex;align-items:end;gap:11px;padding:10px 4px 0;border-bottom:1px solid #e7eff7}.bar{flex:1;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#a9ccec,#dcecff);animation:grow 1.3s ease both;transform-origin:bottom}.bar:nth-child(1){height:35%}.bar:nth-child(2){height:49%;animation-delay:.1s}.bar:nth-child(3){height:43%;animation-delay:.2s}.bar:nth-child(4){height:66%;animation-delay:.3s}.bar:nth-child(5){height:58%;animation-delay:.4s}.bar:nth-child(6){height:82%;animation-delay:.5s}.bar:nth-child(7){height:100%;animation-delay:.6s}
+    .dash-foot{display:flex;justify-content:space-between;color:#8799aa;font-size:.78rem;margin-top:13px}.float-card{position:absolute;right:-4px;bottom:26px;padding:14px 17px;border-radius:16px;background:white;box-shadow:var(--shadow);font-size:.83rem;animation:float 5s ease-in-out infinite reverse}.float-card b{display:block;color:#4f8e78;font-size:1.1rem}
+    .blob{position:absolute;border-radius:50%;background:#d9ebfc;opacity:.65}.blob.one{width:90px;height:90px;top:35px;right:8%}.blob.two{width:35px;height:35px;bottom:40px;left:8%}
+    section{padding:88px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 43px}.kicker{color:#78a4cb;text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:800}.section-head h2{font-size:clamp(1.9rem,3vw,2.7rem);letter-spacing:-1px;color:#294b6b;margin:12px 0}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:27px;box-shadow:0 8px 28px rgba(67,112,153,.05);transition:.3s}.card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#c5def4}
+    .icon-box{width:52px;height:52px;border-radius:16px;background:#edf6ff;display:grid;place-items:center;font-size:1.45rem;margin-bottom:20px}.card h3{font-size:1.12rem;color:#345775;margin:0 0 10px}.card p{color:var(--muted);font-size:.94rem;margin:0}
+    .about{background:var(--paler)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.about-art{min-height:330px;border-radius:28px;background:linear-gradient(145deg,#dceeff,#f5faff);display:grid;place-items:center;position:relative;overflow:hidden}.about-art .paper{background:white;border-radius:18px;padding:25px;width:65%;box-shadow:var(--shadow);transform:rotate(4deg)}.paper-line{height:9px;background:#e7f0f8;border-radius:10px;margin:12px 0}.paper-line.short{width:60%}.paper-chart{height:75px;border-left:2px solid #c9dced;border-bottom:2px solid #c9dced;display:flex;align-items:end;gap:8px;padding:0 10px}.paper-chart i{display:block;flex:1;background:#a8c9e8;border-radius:5px 5px 0 0}.paper-chart i:nth-child(1){height:35%}.paper-chart i:nth-child(2){height:55%}.paper-chart i:nth-child(3){height:46%}.paper-chart i:nth-child(4){height:85%}
+    .about-copy h2{font-size:2.3rem;color:#294b6b;letter-spacing:-1px;margin:12px 0}.about-copy p{color:var(--muted)}.check-list{list-style:none;padding:0;margin:24px 0}.check-list li{margin:12px 0;color:#526e87}.check-list li:before{content:"✓";display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e1f2eb;color:#559577;font-weight:800;margin-right:10px}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{text-align:center;padding:24px 16px}.step-no{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin:0 auto 17px;background:#e9f4ff;color:#6798c5;font-weight:800;font-family:Manrope}.step h3{font-size:1rem;color:#345775}.step p{font-size:.88rem;color:var(--muted)}
+    /* Generator Section */
+    .generator{background:#f2f8ff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .gen-grid{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
+    .panel{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(67,112,153,.06)}
+    .panel h3{margin:0 0 16px;color:#294b6b;font-size:1.1rem}
+    .gen-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+    .kpi{background:#f7fbff;border:1px solid var(--line);border-radius:14px;padding:14px}
+    .kpi small{display:block;color:var(--muted);font-size:.76rem;margin-bottom:4px}
+    .kpi strong{font-family:Manrope;font-size:1.05rem;color:#294b6b}
+    .kpi strong.pos{color:var(--green)}.kpi strong.neg{color:var(--red)}
+    .dyn-chart{height:150px;display:flex;align-items:end;gap:8px;padding:16px 8px 6px;border-bottom:1px solid var(--line);margin-bottom:20px}
+    .dyn-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+    .dyn-bar{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#6f9fce,#cfe5fa);transition:height .3s ease}
+    .dyn-bar.neg{background:linear-gradient(180deg,#e07a7a,#f4c7c7)}
+    .dyn-lbl{font-size:.7rem;color:var(--muted)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:600px}
+    th,td{padding:11px 12px;text-align:right;border-bottom:1px solid #edf4fb}
+    th:first-child,td:first-child{text-align:left;font-weight:600}
+    th{background:#f0f7ff;color:#294b6b;font-weight:700}
+    tr:last-child td{border-bottom:0}
+    tr.total-row td{background:#f5f9ff;font-weight:700;color:#294b6b}
+    .print-header{display:none;margin-bottom:18px;border-bottom:2px solid #294e73;padding-bottom:12px}
+    .privacy-note{font-size:.76rem;color:#788fa3;margin-top:12px;margin-bottom:0}
+    .cta{padding:0 0 88px}.cta-panel{background:linear-gradient(120deg,#dceeff,#edf6ff);border:1px solid #d7e9f9;border-radius:28px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta-panel h2{font-size:2rem;color:#294b6b;margin:0 0 10px}.cta-panel p{color:#688198;margin:0}
+    .contact{background:#f4f9ff}.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:45px}.contact-info h2{font-size:2.2rem;color:#294b6b;margin:12px 0}.contact-info p{color:var(--muted)}.contact-detail{margin-top:25px;color:#58748d}.contact-detail div{margin:12px 0}
+    .form-box{background:white;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 10px 35px rgba(67,112,153,.07)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:14px}.field label{display:block;font-size:.82rem;font-weight:700;color:#536f88;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:10px 13px;border:1px solid #dce8f3;border-radius:11px;background:#fbfdff;color:var(--ink);outline:none;transition:.2s}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8eb8df;box-shadow:0 0 0 3px #eaf4ff}.field textarea{min-height:100px;resize:vertical}.form-note{font-size:.78rem;color:#8a9aaa;margin:12px 0 0}.form-status{font-size:.9rem;color:#4e8c70;margin-top:12px;display:none}
+    footer{padding:28px 0;background:#eaf4ff;color:#6b8297;font-size:.86rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-inner strong{color:#355a7b}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(-1deg)}}@keyframes grow{from{transform:scaleY(.1)}to{transform:scaleY(1)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+    @media(max-width:960px){.gen-grid{grid-template-columns:1fr}.summary-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:800px){.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#fbfdff;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}.hero{padding:65px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-grid{gap:15px}.visual{min-height:340px}.about-grid{gap:30px}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.cta-panel{padding:32px;display:block}.cta-panel .btn{margin-top:22px}}
+    @media(max-width:540px){.container{width:min(100% - 30px,1120px)}section{padding:65px 0}.cards{grid-template-columns:1fr}.form-row{grid-template-columns:1fr;gap:0}.summary-grid{grid-template-columns:1fr}.dashboard{padding:20px}.visual{min-height:310px}.orb{width:270px;height:270px}.float-card{right:0;bottom:10px}.steps{gap:4px}.cta-panel h2{font-size:1.65rem}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}}
+    @media print{
+      body{background:#fff}
+      .nav-wrap,.hero,#layanan,#tentang,#proses,.cta,#kontak,footer,.gen-input-panel,.gen-actions,.section-head,.privacy-note{display:none!important}
+      #generator{padding:0;background:#fff;border:0}
+      .container{width:100%}
+      .gen-grid{display:block}
+      .panel{border:0;box-shadow:none;padding:0}
+      .print-header{display:block}
+      .table-wrap{overflow:visible;border:1px solid #cbd9e6}
+      table{min-width:0;font-size:.82rem}
+      .dyn-chart{page-break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">fps<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#layanan">Layanan</a><a href="#tentang">Tentang</a><a href="#generator">Generator Laporan</a><a href="#proses">Cara Kerja</a><a href="#kontak">Kontak</a>
+      </div>
+      <a class="btn nav-cta" href="#generator">Susun Laporan ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="blob one"></div><div class="blob two"></div>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Rencana keuangan lebih terarah</div>
+          <h1>Rencanakan hari ini, <em>siapkan masa depan.</em></h1>
+          <p class="hero-copy">FPS membantu Anda menyusun proyeksi keuangan agar keputusan bisnis terasa lebih terukur, jelas, dan penuh pertimbangan.</p>
+          <div class="hero-actions"><a class="btn" href="#generator">Buka Generator Laporan <span>→</span></a><a class="btn secondary" href="#layanan">Jelajahi Layanan</a></div>
+          <div class="trust"><span>✓ Format mudah dipahami</span><span>✓ Ekspor CSV &amp; Cetak PDF</span></div>
+        </div>
+        <div class="visual reveal">
+          <div class="orb"></div>
+          <div class="dashboard">
+            <div class="dash-top"><span>Ringkasan Proyeksi</span><span class="pill">Contoh</span></div>
+            <div class="metric"><small>Estimasi pendapatan</small><strong>Rp 25.000.000</strong><small>Ilustrasi proyeksi bulanan</small></div>
+            <div class="chart"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div>
+            <div class="dash-foot"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span><span>Jul</span></div>
+          </div>
+          <div class="float-card">Perencanaan lebih baik<b>Mulai dari data</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layanan">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker">Layanan FPS</span><h2>Angka yang tertata, keputusan lebih bermakna.</h2><p>Kami membantu mengubah informasi keuangan menjadi gambaran rencana yang lebih mudah dibaca dan digunakan.</p></div>
+        <div class="cards">
+          <article class="card reveal"><div class="icon-box">📊</div><h3>Proyeksi Pendapatan</h3><p>Perkiraan pendapatan berdasarkan asumsi pertumbuhan dan informasi usaha yang tersedia.</p></article>
+          <article class="card reveal"><div class="icon-box">🧾</div><h3>Proyeksi Biaya</h3><p>Pemetaan biaya tetap dan biaya variabel untuk periode mendatang.</p></article>
+          <article class="card reveal"><div class="icon-box">📈</div><h3>Laporan Proyeksi</h3><p>Ringkasan arus kas dan estimasi laba rugi yang dapat diekspor ke CSV/Excel atau PDF.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="tentang">
+      <div class="container about-grid">
+        <div class="about-art reveal"><div class="paper"><strong style="color:#456987">Financial Overview</strong><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-chart"><i></i><i></i><i></i><i></i></div><div class="paper-line"></div><div class="paper-line short"></div></div></div>
+        <div class="about-copy reveal"><span class="kicker">Tentang kami</span><h2>Kenali kondisi keuangan, susun langkah berikutnya.</h2><p>Financial Planning Service (FPS) merupakan layanan penyusunan proyeksi keuangan yang ditujukan untuk membantu pelaku usaha maupun individu memahami gambaran keuangan masa depan melalui perencanaan berbasis data dan asumsi yang disepakati.</p><ul class="check-list"><li>Hasil dapat diekspor ke file CSV/Excel maupun dicetak ke PDF.</li><li>Asumsi dan perhitungan disusun secara transparan.</li><li>Dapat disesuaikan dengan kebutuhan dan skala usaha.</li></ul><a class="btn" href="#generator">Coba Generator ↗</a></div>
+      </div>
+    </section>
+
+    <section class="generator" id="generator">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Generator Laporan</span>
+          <h2>Susun proyeksi keuangan langsung di browser.</h2>
+          <p>Masukkan asumsi usaha Anda untuk menghitung tabel laba rugi sederhana, arus kas kumulatif, lalu ekspor ke CSV (Excel) atau cetak PDF.</p>
+        </div>
+        <div class="gen-grid">
+          <div class="panel gen-input-panel reveal">
+            <h3>Parameter &amp; Asumsi</h3>
+            <div class="field"><label for="bizName">Nama Usaha / Klien</label><input id="bizName" type="text" value="Usaha Contoh FPS"></div>
+            <div class="form-row">
+              <div class="field"><label for="startCash">Saldo Kas Awal (Rp)</label><input id="startCash" type="number" min="0" step="100000" value="15000000"></div>
+              <div class="field"><label for="months">Periode (Bulan)</label><select id="months"><option value="3">3 Bulan</option><option value="6" selected>6 Bulan</option><option value="12">12 Bulan</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="initRev">Pendapatan Awal/Bln (Rp)</label><input id="initRev" type="number" min="0" step="100000" value="25000000"></div>
+              <div class="field"><label for="growth">Pertumbuhan/Bln (%)</label><input id="growth" type="number" step="0.5" value="5"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="varCostPct">Biaya Variabel (% Pend.)</label><input id="varCostPct" type="number" min="0" max="100" step="1" value="40"></div>
+              <div class="field"><label for="fixedCost">Biaya Tetap/Bln (Rp)</label><input id="fixedCost" type="number" min="0" step="100000" value="8000000"></div>
+            </div>
+            <div class="gen-actions">
+              <button type="button" class="btn sm" id="calcBtn">Hitung Proyeksi</button>
+              <button type="button" class="btn secondary sm" id="sampleBtn">Muat Contoh</button>
+              <button type="button" class="btn secondary sm" id="resetBtn">Reset</button>
+            </div>
+            <p class="privacy-note">Catatan: Seluruh perhitungan dan penyimpanan draf dilakukan lokal di browser Anda (<code>localStorage</code>) dan tidak dikirim ke server.</p>
+          </div>
+
+          <div class="panel reveal">
+            <div class="print-header">
+              <h2 style="margin:0;color:#294e73">Laporan Proyeksi Keuangan — FPS</h2>
+              <p id="printMeta" style="margin:4px 0 0;font-size:.88rem;color:#526b82"></p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+              <h3 style="margin:0">Hasil Proyeksi &amp; Arus Kas</h3>
+              <div class="gen-actions" style="margin:0">
+                <button type="button" class="btn secondary sm" id="csvBtn">Unduh CSV (Excel)</button>
+                <button type="button" class="btn sm" id="printBtn">Cetak / Simpan PDF</button>
+              </div>
+            </div>
+            <div class="summary-grid">
+              <div class="kpi"><small>Total Pendapatan</small><strong id="kpiRev">Rp 0</strong></div>
+              <div class="kpi"><small>Total Biaya</small><strong id="kpiCost">Rp 0</strong></div>
+              <div class="kpi"><small>Total Laba / Rugi</small><strong id="kpiProfit">Rp 0</strong></div>
+              <div class="kpi"><small>Saldo Kas Akhir</small><strong id="kpiCash">Rp 0</strong></div>
+            </div>
+            <div class="dyn-chart" id="dynChart" aria-label="Grafik proyeksi laba bersih bulanan"></div>
+            <div class="table-wrap">
+              <table id="reportTable">
+                <thead>
+                  <tr>
+                    <th>Bulan</th>
+                    <th>Pendapatan</th>
+                    <th>Biaya Variabel</th>
+                    <th>Biaya Tetap</th>
+                    <th>Laba / Rugi</th>
+                    <th>Saldo Kas</th>
+                  </tr>
+                </thead>
+                <tbody id="reportBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proses">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker">Cara kerja</span><h2>Empat langkah sederhana bersama FPS.</h2><p>Proses yang jelas agar kebutuhan Anda dapat dipahami sejak awal.</p></div>
+        <div class="steps">
+          <div class="step reveal"><div class="step-no">01</div><h3>Konsultasi</h3><p>Ceritakan kebutuhan dan tujuan perencanaan keuangan Anda.</p></div>
+          <div class="step reveal"><div class="step-no">02</div><h3>Kumpulkan Data</h3><p>Siapkan informasi pendapatan, biaya, dan data pendukung.</p></div>
+          <div class="step reveal"><div class="step-no">03</div><h3>Penyusunan</h3><p>Proyeksi disusun berdasarkan data dan asumsi yang disepakati.</p></div>
+          <div class="step reveal"><div class="step-no">04</div><h3>Penyerahan</h3><p>Terima file CSV/Excel atau PDF beserta penjelasan ringkas hasil proyeksi.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta"><div class="container"><div class="cta-panel reveal"><div><h2>Mulai susun rencana keuangan Anda.</h2><p>Langkah kecil hari ini dapat membantu Anda melihat peluang dan kebutuhan dengan lebih jelas.</p></div><a class="btn" href="#kontak">Hubungi FPS ↗</a></div></div></section>
+
+    <section class="contact" id="kontak">
+      <div class="container contact-grid">
+        <div class="contact-info reveal"><span class="kicker">Hubungi kami</span><h2>Mari bicarakan kebutuhan Anda.</h2><p>Isi formulir berikut untuk memulai konsultasi. Tim FPS dapat menghubungi Anda kembali melalui kontak yang dicantumkan.</p><div class="contact-detail"><div>✉️ Email: <strong>fps.finance@example.com</strong></div><div>📍 Layanan: Online / sesuai kesepakatan</div><div>🕘 Jam layanan: Senin–Jumat, 09.00–16.00</div></div></div>
+        <form id="contactForm" class="form-box reveal">
+          <div class="form-row"><div class="field"><label for="name">Nama</label><input id="name" name="name" placeholder="Nama lengkap" required></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="nama@email.com" required></div></div>
+          <div class="field"><label for="service">Layanan yang dibutuhkan</label><select id="service" name="service"><option>Proyeksi pendapatan</option><option>Proyeksi biaya</option><option>Proyeksi arus kas dan laba rugi</option><option>Konsultasi kebutuhan lainnya</option></select></div>
+          <div class="field"><label for="message">Ceritakan kebutuhan Anda</label><textarea id="message" name="message" placeholder="Tuliskan gambaran usaha atau kebutuhan proyeksi keuangan..."></textarea></div>
+          <button class="btn" type="submit">Kirim Pesan ↗</button><p class="form-note">Formulir demo: tombol akan membuka aplikasi email Anda. Ganti alamat email contoh dengan email resmi FPS sebelum website dipublikasikan.</p><p class="form-status" id="formStatus" role="status">Pesan siap dikirim melalui aplikasi email Anda.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><strong>fps. — Financial Planning Service</strong><span>© <span id="year"></span> FPS. Dibuat untuk perencanaan yang lebih terarah.</span></div></footer>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'×':'☰';});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const data=new FormData(e.currentTarget);
+      const subject=encodeURIComponent('Konsultasi FPS — '+data.get('service'));
+      const body=encodeURIComponent('Nama: '+data.get('name')+'\nEmail: '+data.get('email')+'\nLayanan: '+data.get('service')+'\n\nKebutuhan:\n'+data.get('message'));
+      document.getElementById('formStatus').style.display='block';
+      window.location.href='mailto:fps.finance@example.com?subject='+subject+'&body='+body;
+    });
+
+    // Generator Laporan Keuangan (lokal di browser)
+    const STORAGE_KEY='fps_report_draft_v1';
+    const monthNames=['Bulan 1','Bulan 2','Bulan 3','Bulan 4','Bulan 5','Bulan 6','Bulan 7','Bulan 8','Bulan 9','Bulan 10','Bulan 11','Bulan 12'];
+    const fmtRp=n=>{
+      const sign=n<0?'-':'';
+      return sign+'Rp '+Math.round(Math.abs(n)).toLocaleString('id-ID');
+    };
+    const inputs={
+      bizName:document.getElementById('bizName'),
+      startCash:document.getElementById('startCash'),
+      months:document.getElementById('months'),
+      initRev:document.getElementById('initRev'),
+      growth:document.getElementById('growth'),
+      varCostPct:document.getElementById('varCostPct'),
+      fixedCost:document.getElementById('fixedCost')
+    };
+    let lastRows=[];
+
+    function saveDraft(){
+      const draft={};
+      Object.keys(inputs).forEach(k=>draft[k]=inputs[k].value);
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(draft));}catch(_){}
+    }
+    function loadDraft(){
+      try{
+        const raw=localStorage.getItem(STORAGE_KEY);
+        if(!raw) return;
+        const draft=JSON.parse(raw);
+        Object.keys(inputs).forEach(k=>{if(draft[k]!==undefined) inputs[k].value=draft[k];});
+      }catch(_){}
+    }
+
+    function calculateReport(){
+      const biz=inputs.bizName.value.trim()||'Usaha';
+      const startCash=Number(inputs.startCash.value)||0;
+      const n=Math.max(1,Math.min(12,parseInt(inputs.months.value,10)||6));
+      const initRev=Number(inputs.initRev.value)||0;
+      const growth=(Number(inputs.growth.value)||0)/100;
+      const varPct=(Number(inputs.varCostPct.value)||0)/100;
+      const fixedCost=Number(inputs.fixedCost.value)||0;
+
+      let cash=startCash, totRev=0, totVar=0, totFix=0, totProfit=0;
+      lastRows=[];
+      const tbody=document.getElementById('reportBody');
+      tbody.innerHTML='';
+
+      for(let i=0;i<n;i++){
+        const rev=initRev*Math.pow(1+growth,i);
+        const varCost=rev*varPct;
+        const profit=rev-varCost-fixedCost;
+        cash+=profit;
+        totRev+=rev; totVar+=varCost; totFix+=fixedCost; totProfit+=profit;
+        lastRows.push({bulan:monthNames[i],rev,varCost,fixedCost,profit,cash});
+
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${monthNames[i]}</td><td>${fmtRp(rev)}</td><td>${fmtRp(varCost)}</td><td>${fmtRp(fixedCost)}</td><td style="color:${profit>=0?'#3f8b6d':'#c05656'};font-weight:600">${fmtRp(profit)}</td><td>${fmtRp(cash)}</td>`;
+        tbody.appendChild(tr);
+      }
+      const totalTr=document.createElement('tr');
+      totalTr.className='total-row';
+      totalTr.innerHTML=`<td>Total / Akhir</td><td>${fmtRp(totRev)}</td><td>${fmtRp(totVar)}</td><td>${fmtRp(totFix)}</td><td style="color:${totProfit>=0?'#3f8b6d':'#c05656'}">${fmtRp(totProfit)}</td><td>${fmtRp(cash)}</td>`;
+      tbody.appendChild(totalTr);
+
+      document.getElementById('kpiRev').textContent=fmtRp(totRev);
+      document.getElementById('kpiCost').textContent=fmtRp(totVar+totFix);
+      const kpiProfit=document.getElementById('kpiProfit');
+      kpiProfit.textContent=fmtRp(totProfit);
+      kpiProfit.className=totProfit>=0?'pos':'neg';
+      document.getElementById('kpiCash').textContent=fmtRp(cash);
+
+      const today=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+      document.getElementById('printMeta').textContent=`Klien/Usaha: ${biz} | Periode: ${n} Bulan | Disusun: ${today}`;
+
+      // Render dynamic bar chart (profit per month)
+      const chart=document.getElementById('dynChart');
+      chart.innerHTML='';
+      const maxAbs=Math.max(1,...lastRows.map(r=>Math.abs(r.profit)));
+      lastRows.forEach((r,idx)=>{
+        const col=document.createElement('div');
+        col.className='dyn-col';
+        const pct=Math.max(8,Math.round((Math.abs(r.profit)/maxAbs)*100));
+        col.innerHTML=`<div class="dyn-bar ${r.profit<0?'neg':''}" style="height:${pct}%" title="${r.bulan}: ${fmtRp(r.profit)}"></div><span class="dyn-lbl">B${idx+1}</span>`;
+        chart.appendChild(col);
+      });
+      saveDraft();
+    }
+
+    document.getElementById('calcBtn').addEventListener('click',calculateReport);
+    Object.values(inputs).forEach(el=>el.addEventListener('input',calculateReport));
+
+    document.getElementById('sampleBtn').addEventListener('click',()=>{
+      inputs.bizName.value='Kopi Nusantara';
+      inputs.startCash.value=20000000;
+      inputs.months.value='6';
+      inputs.initRev.value=30000000;
+      inputs.growth.value=6;
+      inputs.varCostPct.value=42;
+      inputs.fixedCost.value=10000000;
+      calculateReport();
+    });
+    document.getElementById('resetBtn').addEventListener('click',()=>{
+      inputs.bizName.value='';
+      inputs.startCash.value=0;
+      inputs.months.value='6';
+      inputs.initRev.value=0;
+      inputs.growth.value=0;
+      inputs.varCostPct.value=0;
+      inputs.fixedCost.value=0;
+      calculateReport();
+    });
+    document.getElementById('csvBtn').addEventListener('click',()=>{
+      const header=['Bulan','Pendapatan (Rp)','Biaya Variabel (Rp)','Biaya Tetap (Rp)','Laba / Rugi (Rp)','Saldo Kas (Rp)'];
+      const lines=[header.join(',')];
+      lastRows.forEach(r=>{
+        lines.push([r.bulan,Math.round(r.rev),Math.round(r.varCost),Math.round(r.fixedCost),Math.round(r.profit),Math.round(r.cash)].join(','));
+      });
+      const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=`laporan-proyeksi-${(inputs.bizName.value||'fps').toLowerCase().replace(/[^a-z0-9]+/g,'-')}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById('printBtn').addEventListener('click',()=>window.print());
+
+    loadDraft();
+    calculateReport();
+  </script>
+</body>
+</html>
